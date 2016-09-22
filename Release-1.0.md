@@ -1,6 +1,6 @@
 This page contains a list of the most significant features and bugfixes implemented in the Spring Vault release.
 
-* M1 - TBA
+* M1 - Fri 14th, 2016
 * RC1 - TBA
 * GA - TBA
 * SR1 - TBA
