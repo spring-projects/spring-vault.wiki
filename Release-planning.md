@@ -11,7 +11,7 @@ Milestone:
 ```bash
 mvn release:prepare -Pmilestone,spring -DreleaseProfiles=milestone,spring -DautoVersionSubmodules=true -DdevelopmentVersion=1.0.0.BUILD-SNAPSHOT -DreleaseVersion=1.0.0.RC1 -Dtag=1.0.0.RC1 -DpushChanges=false
 
-git push
+git push --tags
 
 mvn release:perform -Pmilestone,spring -DreleaseProfiles=milestone,spring
 
