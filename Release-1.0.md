@@ -1,7 +1,8 @@
 This page contains a list of the most significant features and bugfixes implemented in the Spring Vault release.
 
 * M1 - Fri Oct 28th, 2016
-* RC1 - TBA
+* M2 - Tue Jan 17th, 2017
+* RC1 - Thu Mar 16th, 2017
 * GA - TBA
 * SR1 - TBA
 
@@ -14,7 +15,43 @@ This page contains a list of the most significant features and bugfixes implemen
 - Specific support for Transit and PKI backends
 - Support for Vault as `PropertySource`
 
+
+## Spring Vault 1.0.0.RC1
+
+* Consider adding a EnvironmentVaultConfiguration #30
+* Upgrade to Spring Framework 4.3.6 #46
+* Request sent in XML instead of JSON when com.fasterxml.jackson.dataformat.xml.XmlMapper exists in the classpath #47
+* @VaultPropertySource should support custom prefixes #48
+* Reshape APIs #49
+* VaultPropertySource should renew leases #50
+* Apache HttpComponents should support proxy configuration via system properties #52
+* Allow listing transit keys #53
+* Provide default, empty VaultTransitContext #54
+* Upgrade to Vault 0.6.5 #55
+* Upgrade LibSSL on TravisCI #56
+* Upgrade to Spring Framework 4.3.7 #58
+* Replace Thread.sleep in LifecycleAwareSessionManager with TaskScheduler #59
+* Release 1.0 RC1 #60
+* Upgrade dependencies #61
+
+## Spring Vault 1.0.0.M2
+
+* Review documentation #12
+* Documentation "Registering a Vault instance using Java based metadata" vs "Instantiating VaultTemplate" #22
+* Fix missing plugin versions #32
+* User Guide and JavaDocs 404 #34
+* Upgrade to Spring 4.3.4 #35
+* VaultResponse is incompatible with Vault 0.6.2 (missing warnings in VaultResponseSupport) #36
+* Upgrade to Vault 0.6.3 #38
+* Add support for OkHttp3 #39
+* Flatten hierarchical JSON objects into property paths #40
+* Upgrade to Spring 4.3.5 #41
+* Upgrade to Vault 0.6.4 #42
+* Upgrade to OkHttp 3.5.0 #43
+* Upgrade test dependencies #44
+
 ## Spring Vault 1.0.0.M1
+
 * Provide transit backend support #1
 * Assert compatibility with Vault 0.5.2 to 0.6.1 #2
 * Support Cubbyhole authentication #3
