@@ -3,7 +3,7 @@ This page contains a list of the most significant features and bugfixes implemen
 * M1 - Fri Oct 28th, 2016
 * M2 - Tue Jan 17th, 2017
 * RC1 - Thu Mar 16th, 2017
-* GA - TBA
+* GA - Mon Apr 10th, 2017
 * SR1 - TBA
 
 ### Core themes
@@ -15,6 +15,15 @@ This page contains a list of the most significant features and bugfixes implemen
 - Specific support for Transit and PKI backends
 - Support for Vault as `PropertySource`
 
+## Spring Vault 1.0.0.RELEASE
+
+* keystore file not created when $JAVA_HOME is not found #62
+* Allow to create requested secret from mode and path #64
+* Update to Spring-Next build profile to 4.3.8 #65
+* Upgrade to Vault 0.7 #66
+* Null-properties cause NullPointerException #69
+* Vault seal operation fails #70
+* Release 1.0.0 GA #72
 
 ## Spring Vault 1.0.0.RC1
 
