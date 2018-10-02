@@ -2,7 +2,7 @@ This page contains a list of the most significant features and bugfixes implemen
 
 * M1 - Aug 1st, 2018
 * RC1 - Sept, 8th 2018
-* GA - Oct, 1st 2018
+* GA - Oct, 2nd 2018
 
 ### Core themes
 
