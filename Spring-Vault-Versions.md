@@ -1,6 +1,6 @@
 ## Supported Versions
 
-* 2.2.x is the latest production line (generally available as of the end of November 2019), supported until Q1 2021.
+* 2.2.x is the latest production line (generally available as of November 2019), supported until Q1 2021.
 * 2.1.x entered its EOL phase as of Q3 2019
 * _1.1.x is EOL (reached its end of life) as of March 2019. No further maintenance releases and security patches are planned in that line. Please migrate to 2.2.x at your earliest convenience!_
 
