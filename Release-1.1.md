@@ -1,8 +1,8 @@
 This page contains a list of the most significant features and bugfixes implemented in the Spring Vault release.
 
 * M1 - Jun, 27th 2017
-* RC1 - tba
-* GA - tba
+* RC1 - Sept, 11 2017
+* GA - Oct, 5th 2017
 
 ### Core themes
 
