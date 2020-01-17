@@ -1,7 +1,7 @@
 ## Supported Versions
 
 * 2.2.x is the latest production line (generally available as of November 2019), supported until Q1 2021.
-* 2.1.x is actively maintained until April 2020.
+* 2.1.x is actively maintained until November 2020.
 * _1.1.x is EOL (reached its end of life) as of March 2019. No further maintenance releases and security patches are planned in that line. Please migrate to 2.2.x at your earliest convenience!_
 
 We recommend upgrading to the latest Spring Vault release from Maven Central.
