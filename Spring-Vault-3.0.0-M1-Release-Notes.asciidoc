@@ -55,12 +55,16 @@ Numerous third-party dependencies have also been updated, some of the more notew
 - Jackson 2.13.3
 - Netty 4.1.77
 - Kotlin 1.6
+- Google Cloud IAMcredential 2.2.0
+- Google OAuth2 Auth Library 1.7.0
+- BouncyCastle 1.70
 
 
 === Miscellaneous
 Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
 
-* Version bumpo of the Azure Instance Metadata API from `2017-08-01` to `2017-12-01`
+* Version bump of the Azure Instance Metadata API from `2017-08-01` to `2017-12-01`
+* Upgrade to newer Google Cloud IAMcredential versions. The default artifact now uses GSON for JSON serialization. You can add the Google Jackson adapter to continue using Jackson.
 * Enabled `AzureMsiAuthentication` for reactive usage via `AuthenticationSteps`
 * Username-and-password authentication for `userpass` and `ldap` backends
 * Exposure of the CA chain through `CertificateBundle`
