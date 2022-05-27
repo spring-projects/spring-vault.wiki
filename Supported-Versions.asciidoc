@@ -1,0 +1,45 @@
+== Spring Vault Support Policy
+Spring Vault follows the https://tanzu.vmware.com/support/oss[VMware Tanzu OSS support policy] for critical bugs and security issues.
+
+* Major versions will be supported for at least 3 years from the release date (but you must run a supported minor version).
+* Minor versions will be supported for at least 12 months.
+
+Commercial support is also available from VMware which offers an extended support period.
+
+All Spring Vault releases are publicly available from Maven Central and https://repo.spring.io.
+We do not have a private repository reserved only for paying customers.
+
+
+
+=== End of Life
+Spring Vault releases are marked as "end of life" when they are no longer supported or released in any form.
+If you are running an EOL version, you should upgrade as soon as possible.
+
+Spring Vault releases are usually marked end of life 27 months after they were released.
+
+Please note that a version can be out of support before it is end of life.
+During this time you should only expect releases for critical bugs or security issues.
+
+
+
+== Releases
+
+
+
+=== Released Versions
+
+The list of all released and currently supported versions can be found https://spring.io/projects/spring-vault#support[here]. 
+
+
+
+== Release Compatibility
+As much as possible, Spring Vault patch releases should be back-compatible with previous releases.
+
+Minor and major releases might contain back-incompatible API changes.
+When feasible, a back-compatible API will be left in place and marked as deprecated to inform API clients that the API is no longer recommended for use.
+
+
+
+== Commercial Support
+Commercial support for Spring Vault is available from VMware.
+Please see https://tanzu.vmware.com/spring-runtime for details.
