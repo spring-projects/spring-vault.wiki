@@ -47,8 +47,8 @@ See the {docs}#vault.repositories.revision-repository[updated reference document
 === Dependency Upgrades
 Spring Vault 3.0 moves to new versions of several Spring projects:
 
-* Spring Data 2022.0.0
-* Spring Framework 6.0.0
+* Spring Data 2022.0.0-M4
+* Spring Framework 6.0.0-M4
 
 Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
 
