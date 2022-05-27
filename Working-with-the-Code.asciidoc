@@ -1,4 +1,4 @@
-See the https://github.com/spring-projects/spring-vault/blob/main/CONTRIBUTING.adoc[`CONTRIBUTING` file]c file in the repository for information on how to contribute issues and code changes to the project.
+See the https://github.com/spring-projects/spring-vault/blob/main/CONTRIBUTING.adoc[`CONTRIBUTING`] file in the repository for information on how to contribute issues and code changes to the project.
 
 == Build requirements for Vault
 
