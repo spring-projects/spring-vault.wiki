@@ -10,3 +10,9 @@ link:Spring-Vault-3.0-Release-Notes[**v3.0** (preview)]
 
 link:Spring-Vault-2.4-Release-Notes[**v2.4**]
 
+
+## Development Process
+
+link:Working-with-the-Code[**Working with the Code**]
+
+link:Deprecations[**Deprecations**]
