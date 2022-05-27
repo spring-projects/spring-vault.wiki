@@ -1,7 +1,6 @@
+:docs: https://docs.spring.io/spring-vault/docs/2.4.0-M1/reference/html/
+
 == Upgrading from Spring Vault 2.3
-
-
-=== Deprecations from Spring Vault 2.3
 
 
 === Minimum Requirements Changes
@@ -51,3 +50,5 @@ Apart from the changes listed above, there have also been lots of minor tweaks a
 * Exposure of the CA chain through `CertificateBundle`
 
 == Deprecations in Spring Vault 2.4
+
+* Deprecation of the netty-based `ClientHttpRequestFactory` for removal in Spring Vault 3.0
