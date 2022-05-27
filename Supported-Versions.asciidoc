@@ -43,3 +43,11 @@ When feasible, a back-compatible API will be left in place and marked as depreca
 == Commercial Support
 Commercial support for Spring Vault is available from VMware.
 Please see https://tanzu.vmware.com/spring-runtime for details.
+
+== JDK Version Range
+
+* Spring Vault 2.2.x: JDK 8-18
+* Spring Vault 2.1.x: JDK 8-12
+* Spring Vault 1.1.x: JDK 6-8
+
+We fully test and support Spring on Long-Term Support (LTS) releases of the JDK, i.e. currently JDK 8 and 11 (both with a lifetime until 2023). Additionally, there is support for intermediate releases such as JDK 9/10/12/13 or the upcoming JDK 14 on a best-effort basis, meaning that we accept bug reports and will try to address them as far as technically possible but won't provide any service level guarantees.
