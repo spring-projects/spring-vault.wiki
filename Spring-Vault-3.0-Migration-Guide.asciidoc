@@ -2,11 +2,11 @@ This document is meant to help you migrate your application to Spring Vault 3.0.
 
 == Before You Start
 
-=== Upgrade to the Latest `2.4.x` Version
-Before you start the upgrade, make sure to upgrade to the latest available `2.4.x` version. This will ensure that you are building against the most recent dependencies of that line.
+=== Upgrade to the Latest `2.3.x` Version
+Before you start the upgrade, make sure to upgrade to the latest available `2.3.x` version. This will ensure that you are building against the most recent dependencies of that line.
 
 === Review Dependencies
-The move to Spring Vault 3 will upgrade several dependencies and might require work on your end. You can review dependency management for `2.4.x` with dependency management for `3.0.x` to asses how your project is affected.
+The move to Spring Vault 3 will upgrade several dependencies and might require work on your end. You can review dependency management for `2.3.x` with dependency management for `3.0.x` to asses how your project is affected.
 
 === Review System Requirements
 Spring Vault 3.0 requires Java 17 or later. Java 8 is no longer supported. It also requires Spring Framework 6.0.
@@ -15,7 +15,7 @@ Spring Vault 3.0 requires Java 17 or later. Java 8 is no longer supported. It al
 Classes, methods and properties that were deprecated in early Spring Vault 2.x have been removed in this release. Please ensure that you aren’t calling deprecated methods before upgrading.
 
 === Spring Framework 6.0
-Spring Boot 3.0 builds on a requires Spring Framework 6.0. You might want to review https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x[their upgrade guide] before continuing.
+Spring Vault 3.0 builds on Spring Framework 6.0. You might want to review https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x[their upgrade guide] before continuing.
 
 == Core Changes
 
