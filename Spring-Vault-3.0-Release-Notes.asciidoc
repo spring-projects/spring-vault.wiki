@@ -63,3 +63,4 @@ Apart from the changes listed above, there have also been lots of minor tweaks a
 * Username-and-password authentication for `userpass` and `ldap` backends
 * Exposure of the CA chain through `CertificateBundle`
 * Internal locks using `synchronized` have been migrated to `ReentrantLock` improving the experience on Project Loom runtime arrangements to avoid kernel thread pinning
+* Our documentation aligns now with the general Spring documentation style
