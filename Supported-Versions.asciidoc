@@ -46,6 +46,9 @@ Please see https://tanzu.vmware.com/spring-runtime for details.
 
 == JDK Version Range
 
+* Spring Vault 3.0.x: JDK 17-19
+* Spring Vault 2.4.x: JDK 8-19
+* Spring Vault 2.3.x: JDK 8-19
 * Spring Vault 2.2.x: JDK 8-18
 * Spring Vault 2.1.x: JDK 8-12
 * Spring Vault 1.1.x: JDK 6-8
