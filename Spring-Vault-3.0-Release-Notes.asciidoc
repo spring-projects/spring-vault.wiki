@@ -26,7 +26,7 @@ Numerous third-party dependencies have also been updated, some of the more notew
 - Jackson 2.14.1
 - Jetty Reactive Client 3.0.7
 - Netty 4.1.85
-- Kotlin 1.7.10
+- Kotlin 1.7.21
 - Google Cloud IAMcredential 2.6.0
 - Google OAuth2 Auth Library 1.13.0
 
