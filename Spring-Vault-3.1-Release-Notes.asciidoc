@@ -18,14 +18,14 @@ Other Spring projects upgraded in this release include:
 Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
 
 - Reactor 2023.0.0-RC1
-- AWS Java SDK 2.20.152
+- AWS Java SDK 2.21.5
 - Apache HTTP Client 5.2.1
 - Apache HTTP Core 5.2.3
-- Jackson 2.15.2
+- Jackson 2.15.3
 - Jetty Reactive HTTP Client 4.0
 - Kotlin 1.8.22
 - Kotlin Coroutines 1.7.3
-- Mockito 5.5.0
+- Mockito 5.6.0
 - Netty 4.1.100.Final
 
 === `AuthenticationEventMulticaster` Interface
