@@ -8,7 +8,7 @@ Migrating from Spring Vault 3.0 to 3.1 should be a smooth experience as the chan
 
 
 === Third-party Library Upgrades
-Spring Vault 3.0 builds on and requires Spring Framework 6. You might like to read about the https://github.com/spring-projects/spring-framework/wiki/What%E2%80%99s-New-in-Spring-Framework-6.x[new features available in Spring Framework 6.0].
+Spring Vault 3.1 builds on and requires Spring Framework 6.1. 
 
 Other Spring projects upgraded in this release include:
 
