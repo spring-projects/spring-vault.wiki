@@ -9,8 +9,6 @@ Commercial support is also available from VMware which offers an extended suppor
 All Spring Vault releases are publicly available from Maven Central and https://repo.spring.io.
 We do not have a private repository reserved only for paying customers.
 
-
-
 === End of Life
 Spring Vault releases are marked as "end of life" when they are no longer supported or released in any form.
 If you are running an EOL version, you should upgrade as soon as possible.
@@ -20,17 +18,11 @@ Spring Vault releases are usually marked end of life 27 months after they were r
 Please note that a version can be out of support before it is end of life.
 During this time you should only expect releases for critical bugs or security issues.
 
-
-
 == Releases
-
-
 
 === Released Versions
 
 The list of all released and currently supported versions can be found https://spring.io/projects/spring-vault#support[here]. 
-
-
 
 == Release Compatibility
 As much as possible, Spring Vault patch releases should be back-compatible with previous releases.
@@ -38,14 +30,13 @@ As much as possible, Spring Vault patch releases should be back-compatible with 
 Minor and major releases might contain back-incompatible API changes.
 When feasible, a back-compatible API will be left in place and marked as deprecated to inform API clients that the API is no longer recommended for use.
 
-
-
 == Commercial Support
 Commercial support for Spring Vault is available from VMware.
 Please see https://tanzu.vmware.com/spring-runtime for details.
 
 == JDK Version Range
 
+* Spring Vault 3.1.x: JDK 17-21
 * Spring Vault 3.0.x: JDK 17-19
 * Spring Vault 2.4.x: JDK 8-19
 * Spring Vault 2.3.x: JDK 8-19
