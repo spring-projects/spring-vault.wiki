@@ -18,13 +18,13 @@ Other Spring projects upgraded in this release include:
 
 Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
 
-- Reactor 2025.0.0
-- Apache HTTP Client 55.5
-- Apache HTTP Core 5.3.4
-- Jackson 3.0
-- Kotlin 2.2
-- Kotlin Coroutines 1.10.2
-- Netty 4.2.1.Final
+* Reactor 2025.0.0
+* Apache HTTP Client 5.5
+* Apache HTTP Core 5.3.4
+* Jackson 3.0
+* Kotlin 2.2
+* Kotlin Coroutines 1.10.2
+* Netty 4.2.1.Final
 
 === JSpecify
 
