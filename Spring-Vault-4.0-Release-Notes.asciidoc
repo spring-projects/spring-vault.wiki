@@ -34,6 +34,8 @@ According to Spring Framework, Spring Vault has migrated to JSpecify to indicate
 
 Spring Vault 4 supports both, Jackson 2 and Jackson 3 preferring Jackson 3 if both are on the class path. Note that `RestTemplate`/`WebClient` must be configured correctly when using an instance that was not configured using Spring Vault's `RestTemplateBuilder`/`WebClientBuilder`.
 
+Read more on https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes#jackson-3x-support[Spring Framework 7 Jackson compatibility].
+
 === Support for imperative Reactor, Jetty, and JDK HTTP Clients
 
 We now support additionally configuration of a `ClientHttpRequestFactory` based on Reactor, Jetty, or the JDK HTTP client based on class path-presence. We also fall back to the JDK HTTP client if no other library is present lifting the SSL configuration limitations that would have been otherwise in place with the `HttpURLConnection`-based client.
