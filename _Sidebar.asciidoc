@@ -6,6 +6,8 @@ link:Supported-Versions[**Supported Versions**]
 
 ## Release Notes
 
+link:Spring-Vault-4.0-Release-Notes[**v4.0**]
+
 link:Spring-Vault-3.1-Release-Notes[**v3.1**]
 
 link:Spring-Vault-3.0-Release-Notes[**v3.0**]
