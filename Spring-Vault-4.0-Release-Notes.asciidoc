@@ -43,8 +43,3 @@ We now support additionally configuration of a `ClientHttpRequestFactory` based 
 === OkHttp removal
 
 Following Spring's removal of OkHttp support, we've removed configuration code to configure the OkHttp client.
-
-=== Miscellaneous
-Apart from the changes listed above, there have also been lots of minor tweaks and improvements, including:
-
-*
