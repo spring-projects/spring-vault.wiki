@@ -14,17 +14,17 @@ Spring Vault 4.0 builds on and requires Spring Framework 7.0.
 Other Spring projects upgraded in this release include:
 
 * Spring Data 2025.1
-* Spring Security 6.5.0
+* Spring Security 7.0.0
 
 Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
 
 * Reactor 2025.0.0
-* Apache HTTP Client 5.5
-* Apache HTTP Core 5.3.4
+* Apache HTTP Client 5.5.1
+* Apache HTTP Core 5.3.6
 * Jackson 3.0
 * Kotlin 2.2
 * Kotlin Coroutines 1.10.2
-* Netty 4.2.1.Final
+* Netty 4.2.7.Final
 
 === JSpecify
 
