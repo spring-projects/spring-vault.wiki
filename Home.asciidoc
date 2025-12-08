@@ -5,10 +5,10 @@ See https://spring.io/projects/spring-vault[spring.io/projects/spring-vault] for
 == Supported Versions
 Spring Vault 4.0 and 3.2 are the actively maintained versions.
 
-See the link:https://spring.io/projects/spring-vault#support["Supported Versions"]for further details and EOL dates.
+See link:https://spring.io/projects/spring-vault#support["Supported Versions"] for further details and EOL dates.
 
 == Useful Links
 * Are you new to Spring Vault? Check the link:https://docs.spring.io/spring-vault/reference/introduction/getting-started.html[Overview] section of the reference. 
-* Do you have feedback, a question or a contribution? See the project guidelines in https://github.com/spring-projects/spring-vault/blob/master/CONTRIBUTING.md[CONTRIBUTING.md]. 
+* Do you have feedback, a question or a contribution? See the project guidelines in https://github.com/spring-projects/spring-vault/blob/main/CONTRIBUTING.adoc[CONTRIBUTING.adoc]. 
 * Or perhaps you're looking at how to https://github.com/spring-projects/spring-vault#building[Build from Source].
 
