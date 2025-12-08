@@ -2,7 +2,11 @@
 
 https://github.com/spring-projects/spring-vault/wiki[**Home**]
 
+link:Supported-Versions[**Supported Versions**]
+
 ## Release Notes
+
+link:Spring-Vault-4.1-Release-Notes[**v4.1**]
 
 link:Spring-Vault-4.0-Release-Notes[**v4.0**]
 
