@@ -40,6 +40,10 @@ Read more on https://github.com/spring-projects/spring-framework/wiki/Spring-Fra
 
 We now support additionally configuration of a `ClientHttpRequestFactory` based on Reactor, Jetty, or the JDK HTTP client based on class path-presence. We also fall back to the JDK HTTP client if no other library is present lifting the SSL configuration limitations that would have been otherwise in place with the `HttpURLConnection`-based client.
 
+=== Support for RestClient
+
+`VaultTemplate`, session management and `ClientAuthentication` now support Spring Framework's `RestClient` which is the successor of https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring[`RestTemplate`]. `VaultTemplate` doesn't expose `RestClient` callbacks yet as we're considering introducing another abstraction that better suits Vault's specific requirements essentially introducing another abstraction that sits right between the HTTP Client and `VaultTemplate`.
+
 === OkHttp removal
 
 Following Spring's removal of OkHttp support, we've removed configuration code to configure the OkHttp client.
