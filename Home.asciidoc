@@ -3,9 +3,9 @@ This Wiki complements the https://docs.spring.io/spring-vault/reference/[Spring 
 See https://spring.io/projects/spring-vault[spring.io/projects/spring-vault] for details.
 
 == Supported Versions
-Spring Vault 3.1 is the actively maintained version.
+Spring Vault 4.0 and 3.2 are the actively maintained versions.
 
-See the link:Supported-Versions["Supported Versions"] page for further details and EOL dates.
+See the link:https://spring.io/projects/spring-vault#support["Supported Versions"]for further details and EOL dates.
 
 == Useful Links
 * Are you new to Spring Vault? Check the link:https://docs.spring.io/spring-vault/reference/introduction/getting-started.html[Overview] section of the reference. 
