@@ -44,3 +44,50 @@ Spring Vault now provides `VaultClient` and `ReactiveVaultClient` abstractions t
 - **Separation of concerns**: Distinct client instances can be configured for Vault operations versus external service requests
 
 This dedicated client abstraction simplifies configuration management and enforces clearer boundaries between Vault API interactions and external HTTP requests, addressing both the configuration flexibility and security considerations identified in earlier implementations.
+
+## ManagedSecret API
+
+The `+ManagedSecret+` API offers declarative secret lifecycle management. ManagedSecret is a higher-level abstraction that registers with SecretLeaseContainer and handles lease events on your behalf. As an implementation of SecretRegistrar, registrar beans are registered with the container before startup through `AbstractVaultConfiguration`.
+
+[source,java]
+----
+@Configuration
+class MyConfiguration {
+
+  @Bean
+  ManagedSecret mysqlCredentials(HikariDataSource dataSource) {
+    return ManagedSecret.rotating("mysql/creds/my-role", secrets -> secrets.as(UsernamePassword::from)
+          .applyTo((username, password) -> {
+              connectionPool.setUsername(username);
+              connectionPool.setPassword(password);
+            }));
+  }
+}
+----
+
+## CertificateContainer
+
+`CertificateContainer` manages certificates issued by Vault’s PKI secrets engine. Certificates are typically not associated with a lease (in fact, avoiding leases is a performance optimization recommendation) and therefore, they do not require renewal, but they can be rotated when they expire. Certificate rotation is effectively a re-issuance.
+
+[source,java]
+----
+// ideally, a bean
+CertificateContainer container = new CertificateContainer(vaultOperations.opsForPki());  
+container.afterPropertiesSet();
+container.start();
+
+
+// later on, once CertificateContainer is active
+RequestedCertificate cert = container
+  .register(RequestedCertificate.trustAnchor("vault-ca"));                               
+
+VaultCertificateRequest request = VaultCertificateRequest.builder()
+            .commonName("www.example.com")
+            .ttl(Duration.ofHours(12)).build();
+
+ManagedCertificate managed = ManagedCertificate.issue("my-bundle", "my-role", request, bundle -> {
+      bundles.register("my-bundle", bundle.createKeyStore("my-alias"));
+   });
+
+managed.register(container);
+----
