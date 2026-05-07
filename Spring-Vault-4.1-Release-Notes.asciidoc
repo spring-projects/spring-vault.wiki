@@ -19,23 +19,21 @@ Numerous third-party dependencies have also been updated, some of the more notew
 * Apache HTTP Core 5.3.6
 * Netty
 
-=== Vault Client
-
-## Spring Vault Client Abstraction
+== Vault Client
 
 Spring Vault's HTTP client integration has evolved to address configuration and security concerns that emerged from the original implementation.
 
-==== Background
+=== Background
 
 Early versions of Spring Vault utilized `RestTemplate` for synchronous operations and `WebClient` for reactive applications. This approach required clients to be configured with an appropriate `UriBuilderFactory` to support relative path resolution across the Template API, Session Manager, and Client Authentication components. 
 
 A significant limitation arose when the same `RestTemplate` instance was shared between Vault operations and `ClientAuthentication` implementations that retrieved credentials from external services (such as metadata servers required for Vault authentication). This coupling prevented independent configuration of timeout values and SSL certificates for different service endpoints.
 
-==== Security Considerations
+=== Security Considerations
 
 The string-based path handling in `VaultTemplate` presented potential security risks. Methods that pass paths directly to the underlying HTTP client (`read()`, `write()`, `delete()`, and `doInSession()` client callbacks) could inadvertently send requests containing `X-Vault-Token` headers to non-Vault servers when paths were specified as absolute URIs. While applications should sanitize path inputs before passing them to `VaultTemplate`, the absence of simpler, built-in path validation meant that unintended external requests could occur without explicit detection.
 
-==== New `VaultClient` API
+=== New `VaultClient` API
 
 Spring Vault now provides `VaultClient` and `ReactiveVaultClient` abstractions that adopt a design philosophy inspired by `RestClient` and `WebClient`, adapted specifically for Vault interactions. Key characteristics include:
 
@@ -45,7 +43,7 @@ Spring Vault now provides `VaultClient` and `ReactiveVaultClient` abstractions t
 
 This dedicated client abstraction simplifies configuration management and enforces clearer boundaries between Vault API interactions and external HTTP requests, addressing both the configuration flexibility and security considerations identified in earlier implementations.
 
-## ManagedSecret API
+== ManagedSecret API
 
 The `+ManagedSecret+` API offers declarative secret lifecycle management. ManagedSecret is a higher-level abstraction that registers with SecretLeaseContainer and handles lease events on your behalf. As an implementation of SecretRegistrar, registrar beans are registered with the container before startup through `AbstractVaultConfiguration`.
 
@@ -65,7 +63,7 @@ class MyConfiguration {
 }
 ----
 
-## CertificateContainer
+== CertificateContainer
 
 `CertificateContainer` manages certificates issued by Vault’s PKI secrets engine. Certificates are typically not associated with a lease (in fact, avoiding leases is a performance optimization recommendation) and therefore, they do not require renewal, but they can be rotated when they expire. Certificate rotation is effectively a re-issuance.
 
