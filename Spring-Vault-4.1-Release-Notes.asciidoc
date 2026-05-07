@@ -3,6 +3,8 @@
 == New and Noteworthy
 
 * Introduction of `VaultClient` and `ReactiveVaultClient`
+* `ManagedSecret` and `ManagedCertificate` abstractions
+* `CertificateContainer` to leverage Vault's certificate rotation and renewal capabilities
 
 === Third-party Library Upgrades
 
