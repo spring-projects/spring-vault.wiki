@@ -1,115 +1,195 @@
-See the https://github.com/spring-projects/spring-vault/blob/main/CONTRIBUTING.adoc[`CONTRIBUTING`] file in the repository for information on how to contribute issues and code changes to the project.
+See the https://github.com/spring-projects/spring-vault/blob/main/CONTRIBUTING.adoc[`CONTRIBUTING` file] in the repository for information on how to contribute issues and code changes to the project.
 
-== Build requirements for Vault
+== Building from Source
 
-Spring Vault requires SSL certificates and a running Vault instance listening on `localhost:8200`.
-Certificates and the Vault setup are scripted, the scripts are located in `src/test/bash`.
+Spring Vault source can be built from the command line using https://maven.apache.org[Maven].
+We include https://maven.apache.org/wrapper/[Maven's wrapper scripts] (`./mvnw` or `mvnw.cmd`) that you can run rather than needing to install Maven locally.
 
-The following scripts need to be run prior to building the project for the tests to pass.
+The source on the `main` branch and all `4.x` and `3.x` branches should be built with JDK 17.
+The `2.x` branches need JDK 8 and the `1.x` branches JDK 6.
+CI builds each branch against its baseline JDK and against a more recent JDK.
 
-    $ ./src/test/bash/install_vault.sh
-    $ ./src/test/bash/create_certificates.sh
-    $ ./src/test/bash/env.sh
-    $ ./src/test/bash/local_run_vault.sh
-
-Alternatively, you can run
-
-----
-$ ./src/test/bash/start.sh
-----
-
-Changes to the documentation should be made to the adocs found under `src/main/asciidoc/`
-
-== Basic Compile and Test
-
-To build the source you will need to install JDK 1.6.
-
-Spring Vault uses Maven for most build-related activities, and you should be able to get off the ground quite quickly by cloning the project you are interested in and typing
-
-----
-$ ./mvnw install
-----
-
-NOTE: You can also install Maven (>=3.3.3) yourself and run the `mvn` command in place of `./mvnw` in the examples below.
-If you do that you also might need to add `-P spring` if your local Maven settings do not contain repository declarations for spring pre-release artifacts.
-
-NOTE: Be aware that you might need to increase the amount of memory available to Maven by setting a `MAVEN_OPTS` environment variable with a value like `-Xmx512m -XX:MaxPermSize=128m`.
-We try to cover this in the `.mvn` configuration, so if you find you have to do it to make a build succeed, please raise a ticket to get the settings added to source control.
-
-For hints on how to build the project look in `.travis.yml` if there is one.
-There should be a "script" and maybe "install" command.
-Also look at the "services" section to see if any services need to be running locally (e.g. mongo or rabbit).
-Ignore the git-related bits that you might find in "before_install" since they're related to setting git credentials and you already have those.
-
-NOTE: If all else fails, build with the command from `.travis.yml` (usually
-`./mvnw install`).
-
-== Documentation
-
-The module has a "distribute" profile, and if you switch that on it will try to build asciidoc sources from
-`src/main/asciidoc`.
-
-== Working with the code
-
-If you don't have an IDE preference we would recommend that you use
-https://www.springsource.com/developer/sts[Spring Tools Suite] or
-https://eclipse.org[Eclipse] when working with the code.
-We use the
-https://eclipse.org/m2e/[m2eclipe] eclipse plugin for maven support.
-Other IDEs and tools should also work without issue as long as they use Maven 3.3.3 or better.
-
-=== Importing into eclipse with m2eclipse
-
-We recommend the https://eclipse.org/m2e/[m2eclipe] eclipse plugin when working with eclipse.
-If you don't already have m2eclipse installed it is available from the "eclipse marketplace".
-
-NOTE: Older versions of m2e do not support Maven 3.3, so once the projects are imported into Eclipse you will also need to tell m2eclipse to use the right profile for the projects.If you see many different errors related to the POMs in the projects, check that you have an up to date installation.
-If you can't upgrade m2e, add the "spring" profile to your `settings.xml`.
-Alternatively you can copy the repository settings from the "spring" profile of the parent pom into your `settings.xml`.
-
-=== Importing into eclipse without m2eclipse
-
-If you prefer not to use m2eclipse you can generate eclipse project metadata using the following command:
+The project can be built from the root directory using the standard Maven command:
 
 [indent=0]
 ----
-	$ ./mvnw eclipse:eclipse
+	$ ./mvnw install
 ----
 
-The generated eclipse projects can be imported by selecting `import existing projects`
-from the `file` menu.
+`./mvnw test` runs the unit tests (`+++*UnitTests+++`) only.
+`./mvnw verify` and `./mvnw install` also run the integration tests (`+++*IntegrationTests+++`), which require a Vault server as described below.
+Use `-DskipTests` to skip all tests.
 
-== Contributing
+=== Tests Requiring a Vault Server
 
-Spring Vault is released under the non-restrictive Apache 2.0 license, and follows a very standard Github development process, using Github tracker for issues and merging pull requests into `main`.
-If you want to contribute even something trivial please do not hesitate, but follow the guidelines below.
+The integration tests run against a Vault server listening on `https://localhost:8200` with TLS enabled.
+They fail if no server is available, they are not skipped automatically.
+The scripts in `src/test/bash` download Vault, create the certificates, and start the server:
 
-=== Sign the Contributor License Agreement
+[indent=0]
+----
+	$ ./src/test/bash/start.sh
+----
 
-Before we accept a non-trivial patch or pull request we will need you to sign the
-https://cla.pivotal.io/sign/spring[Contributor License Agreement].
-Signing the contributor's agreement does not grant anyone commit rights to the main repository, but it does mean that we can accept your contributions, and you will get an author credit if we do.
-Active contributors might be asked to join the core team, and given the ability to merge pull requests.
+`start.sh` runs the following scripts in order and leaves Vault running in the background:
 
-=== Code of Conduct
+* `install_vault.sh` downloads Vault into `vault/` (downloads are cached in `download/`).
+  Set `VAULT_OSS` to pick a specific version, or `EDITION=ent` together with `VAULT_ENT` to test against Vault Enterprise.
+* `create_certificates.sh` creates a CA and a server certificate in `work/ca` and a JKS truststore in `work/keystore.jks` (password `changeit`).
+* `local_run_vault.sh` starts Vault with `src/test/bash/vault.conf` using the generated certificates.
 
-This project adheres to the Contributor Covenant https://github.com/spring-projects/.github/blob/3d965e94708a0014f0f9a2ab05bfc5eb6efef7e4/CODE_OF_CONDUCT.md[code of
-conduct].
-By participating, you are expected to uphold this code.
-Please report unacceptable behavior to spring-code-of-conduct@pivotal.io.
+Vault starts sealed and uninitialized.
+The test support (`VaultInitializer`) initializes and unseals Vault, mounts the secrets engines the tests need, and obtains a root token, so no manual `vault operator init` is required.
+To use the Vault CLI against the test server, source `src/test/bash/env.sh`, which exports `VAULT_ADDR`, `VAULT_TOKEN`, and `VAULT_CAPATH`.
 
-=== Code Conventions and Housekeeping
+Some tests are skipped unless their environment is available:
 
-None of these is essential for a pull request, but they will all help.
-They can also be added after the original pull request but before a merge.
+* Tests for Vault Enterprise features (namespaces, Transform secrets engine) are skipped when the server is not an enterprise build.
+* Tests annotated with `@RequiresVaultVersion` or `@DisabledOnVaultVersion` are skipped depending on the version of the running server.
+* Kubernetes authentication tests require Minikube and are skipped unless the `MINIKUBE_IP` system property is set.
+  See `local_run_k8s.sh` and `minikube_ci_initialize.sh` for the setup used on CI.
 
-* Spring Vault uses the Spring JavaFormat conventions.
-Formatting is applied when running the build through `$ ./mvnw compile`
-IDE plugins are available from https://github.com/spring-io/spring-javaformat.
-* Make sure all new `.java` files to have a Javadoc class comment with at least an
-`@author` tag identifying you, and preferably at least a paragraph on what the class is for.
-* Add the ASF license header comment to all new `.java` files (copy from existing files in the project)
-* Add yourself as an `@author` to the .java files that you modify substantially (more than cosmetic changes).
-* Please include unit tests.
-* If no-one else is using your branch, please rebase it against the current `main` (or other target branch in the main project).
-* When writing a commit message please follow https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html[these conventions], if you are fixing an existing issue please add `Fixes gh-XXXX` at the end of the commit message (where XXXX is the issue number).
+=== Building on Windows
+
+The Vault scripts require a *NIX-like environment with `curl`, `openssl`, and `unzip`.
+On Windows, use the Windows Subsystem for Linux (WSL) and share `JAVA_HOME` between WSL and Windows by running the following command in PowerShell:
+
+[indent=0]
+----
+	$ setx WSLENV "JAVA_HOME/p"
+----
+
+== Updating the Reference Documentation
+
+The reference documentation is stored in this repository, see `src/main/antora`.
+We use https://antora.org[Antora] with https://asciidoctor.org/docs/asciidoc-writers-guide/[Asciidoc] and you can build the documentation locally using this command:
+
+[indent=0]
+----
+	$ ./mvnw -Pantora -pl spring-vault-distribution antora
+----
+
+NOTE: The generated HTML documentation is available from `spring-vault-distribution/target/antora/site/`.
+
+See link:Antora[Antora] for details on the documentation structure, the extensions in use, and how the production site is built and published.
+
+== Using an IDE
+
+We want Spring Vault to work well with any IDE, and we are especially invested in IntelliJ IDEA and Eclipse.
+The code is formatted with the Spring Framework formatter settings in `etc/ide` (`formatter.xml` and `eclipse.importorder`).
+Both setups below apply them automatically.
+
+=== Importing into IntelliJ IDEA
+
+The repository contains a `.idea` folder with useful settings such as code style, copyright headers, and the Eclipse Code Formatter configuration.
+These are taken into account automatically.
+
+If you have performed a checkout of this repository already, use "`File`" -> "`Open`" and then select the root `pom.xml` file to import the code.
+
+Alternatively, you can let IntelliJ IDEA checkout the code for you. Use "`File`" -> "`New`" -> "`Project from Version Control`" and `https://github.com/spring-projects/spring-vault` for the URL.
+Once the checkout has completed, a pop-up will suggest to open the project.
+
+==== Install the Eclipse Code Formatter plugin
+
+Install the https://plugins.jetbrains.com/plugin/6546-adapter-for-eclipse-code-formatter[Adapter for Eclipse Code Formatter] plugin so that the project formatting rules are applied when you reformat code in the IDE.
+The plugin picks up the committed configuration in `.idea/eclipseCodeFormatter.xml`, which points to `etc/ide/formatter.xml` and `etc/ide/eclipse.importorder`.
+
+=== Importing into Eclipse
+
+We use the https://eclipse.org/m2e/[m2e] Eclipse plugin for Maven support.
+If you don't already have m2e installed it is available from the "`Eclipse marketplace`".
+
+Select `Maven -> Existing Maven Projects` from the `File -> Import...` menu to import the code.
+
+Then apply the project formatting settings:
+
+* Select "`Preferences`" -> "`Java`" -> "`Code Style`" -> "`Formatter`" and import `etc/ide/formatter.xml`.
+* Select "`Preferences`" -> "`Java`" -> "`Code Style`" -> "`Organize Imports`" and import `etc/ide/eclipse.importorder`.
+* Enable "`Save Actions`" to format sources and organize imports on save.
+
+=== Importing into Other IDEs
+
+Maven is well supported by most Java IDEs. Refer to your vendor documentation.
+
+== Git Conventions
+
+Spring Vault follows the https://github.com/spring-projects/spring-data-build/blob/main/CONTRIBUTING.adoc[Spring Data conventions] for branches, commits, and pull requests.
+They differ from the Spring Boot conventions in a few places, which are called out below.
+
+=== Branches
+
+The `main` branch contains the upcoming minor or major version of Spring Vault.
+Maintenance branches are named `<major>.<minor>.x` (for example `4.1.x`) and exist for all supported versions.
+Work in progress on an issue happens on `issue/<number>` branches, CI builds these branches as well.
+
+Fixes are applied to `main` first and then back-ported to the affected maintenance branches by cherry-picking the commit.
+Unlike Spring Boot, Spring Vault does not merge maintenance branches forward and does not use merge commits, the history of every branch is linear.
+
+[indent=0]
+----
+	$ git checkout main
+	$ git pull
+	# apply and commit the fix
+	$ git push
+	$ git checkout 4.1.x
+	$ git pull
+	$ git cherry-pick <SHA>
+	$ git push
+----
+
+A single GitHub issue tracks a change across all branches.
+Every commit references that issue, and the issue is assigned to the milestone of the earliest release that ships the fix.
+No separate back-port issues are created.
+
+=== Commit Messages
+
+Commit messages follow the Spring Data style:
+
+* The summary line starts with a capital letter, uses the imperative mood, stays under 80 characters, and ends with a period (Spring Boot omits the period).
+* Separate the summary from the body with a blank line.
+  Don't wrap lines in the body manually, separate paragraphs by a blank line.
+* Every commit references a GitHub issue or pull request at the very bottom of the message using `Closes #123` or `See #123`.
+  Older commits use the `gh-123` form.
+* Contributed changes keep the contributor as the author and reference the pull request with `Original pull request: #123`.
+* Polishing commits use the summary `Polishing.` and reference the issue with `See #123`.
+* Contributions must carry a `Signed-off-by` trailer, see the https://github.com/spring-projects/spring-vault/blob/main/CONTRIBUTING.adoc[`CONTRIBUTING` file].
+
+A typical commit:
+
+----
+Use set-based lookups for `IN` and `NOT_IN` query predicates.
+
+Closes #999
+----
+
+A polishing commit on top of a contribution:
+
+----
+Polishing.
+
+Use Map.copyOf(…) instead of Collections.unmodifiableMap(new LinkedHashMap<>(…)).
+
+See #999
+Original pull request: #1000
+----
+
+Releases produce a `Release Spring Vault 4.1.0.` commit (`Closes #<release issue>`) followed by `Prepare next development iteration.` (`See #<release issue>`).
+
+=== Pull Requests
+
+Pull requests are not merged through the GitHub UI and never produce a merge commit.
+The maintainer applies the patch on top of the target branch, keeping the contributor as the author:
+
+[indent=0]
+----
+	$ curl https://github.com/spring-projects/spring-vault/pull/1000.patch | git am --ignore-whitespace
+----
+
+The commit message is amended to match the conventions above and gets an `Original pull request: #1000` reference so that GitHub links the commits to the pull request.
+Any further changes go into a separate `Polishing.` commit referencing the same issue, so that the contribution stays attributed to its author.
+Because of the cherry-pick based flow, a contributor's GPG signature may be replaced by the maintainer's signature when the commit is pushed to the target branches.
+
+=== Releases
+
+Releases are built and published by the GitHub Actions release workflows in `.github/workflows`.
+Pushing a release tag also triggers a full build of the documentation site, see link:Antora[Antora].

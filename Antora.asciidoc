@@ -1,0 +1,206 @@
+== Overview
+
+Spring Vault 3.1 and later uses https://antora.org/[Antora] to generate the reference documentation published at https://docs.spring.io/spring-vault/reference/.
+Antora is a site generator that is built on top of Asciidoctor.
+It provides us the ability to create a single documentation site for multiple different versions of Spring Vault, each taken from its own branch or tag.
+
+The setup follows the Spring Data projects: Maven runs Antora through the https://gitlab.com/antora/antora-maven-plugin[Antora Maven plugin], and Antora calls back into Maven to collect content that is generated during the build.
+
+== Building Local Docs
+
+To build the documentation of the current branch locally so you can preview it, run the following command from the repository root:
+
+[source,shell]
+----
+$ ./mvnw -Pantora -pl spring-vault-distribution antora
+----
+
+Once complete, the documentation will be available under `spring-vault-distribution/target/antora/site`.
+
+On the first run, the build installs a local Node.js into `spring-vault-distribution/target/node` and the Antora packages into `spring-vault-distribution/node_modules`, both are ignored by git.
+It then runs Antora with the local playbook, which in turn runs Maven twice to collect generated content (see <<collected-content>>).
+The second Maven run packages `spring-vault-core` with the `distribute` profile to generate the Javadoc, so the build takes a few minutes.
+No Vault server is required, the collector runs skip the tests.
+
+The local playbook sets `failure_level: warn`, so broken xrefs, missing attributes, and similar problems fail the build instead of slipping through to the published site.
+
+== Structure
+
+Antora has three main concepts that can be used to structure documentation.
+
+. Components
+. Modules
+. Content Sources
+
+=== Components
+
+Components are collections of documentation created from one or more content sources.
+Typically a versioned instance of a component is created from a branch or tag in a git repository.
+
+Spring Vault has a single component named `vault`, declared in `src/main/antora/antora.yml`.
+The component version is not hard-coded (`version: true`), it is derived from the Maven project version by the collector during the build.
+A `4.2.0-SNAPSHOT` project version yields the component version `4.2.0` with the prerelease suffix `-SNAPSHOT`, milestones and release candidates map accordingly.
+
+=== Modules
+
+A module is a collection of content in a component version that's related by some kind of grouping.
+
+Spring Vault uses a single module, `ROOT`, located at `src/main/antora/modules/ROOT`:
+
+- `pages/index.adoc` - the landing page
+- `pages/introduction/` - getting started, dependencies, and new features
+- `pages/vault/` - the reference chapters (authentication, imperative and reactive templates, secrets engines, property sources, repositories, client support, Spring Security)
+- `examples/` - Java sources that are included in pages through `include::example$KeyValueV1.java[tags=…]`
+- `nav.adoc` - the navigation tree
+
+The Javadoc is added at build time as an attachment under `assets/attachments/api/java` and linked from the navigation as `xref:attachment$api/java/index.html[]`.
+
+=== Content Sources
+
+Content from a git repository is located by specifying a content source.
+Each content source contains an `antora.yml` file which provides the information Antora needs to create a component.
+
+Spring Vault has one content source, the `src/main/antora` directory (`start_path`) of the `spring-vault` repository.
+The production playbook lists the branches and tags that are collected, see <<the-docs-build>>.
+
+== Playbook Files
+
+The Antora playbook controls what content is included in the documentation site.
+There are two playbooks:
+
+* `src/main/antora/antora-playbook.yml` in each software branch builds the docs of that branch only (`branches: HEAD`, `worktrees: true`).
+  It is used by the local build described above.
+* `antora-playbook.yml` on the `docs-build` branch builds the production site from all supported branches and tags.
+
+Both playbooks declare the same extensions, Asciidoctor attributes, and UI bundle.
+Keep them in sync when changing one of them.
+
+== Navigation
+
+The navigation tree on the left of the site is a single file, `src/main/antora/modules/ROOT/nav.adoc`, referenced from `antora.yml`.
+Add new pages there, Antora does not pick up pages automatically.
+
+[[collected-content]]
+== Collected Content
+
+Antora typically works by generating a documentation site from content contained in a git repository.
+Using git content alone isn't sufficient for Spring Vault since some of our documentation is generated during the build: the component version, Asciidoctor attributes derived from Maven properties, and the Javadoc.
+
+We use the https://gitlab.com/antora/antora-collector-extension[Antora collector extension] to run commands during the build and add their output to the content.
+The collector is registered by `@springio/antora-extensions` and configured in `src/main/antora/antora.yml`, where it runs Maven twice:
+
+. `./mvnw validate process-resources -pl :spring-vault-distribution -am -Pantora-process-resources` generates `antora.yml` from the template in `src/main/antora/resources/antora-resources/antora.yml`.
+  The `antora-component-version-maven-plugin` computes the component version and prerelease suffix from the project version.
+  Maven resource filtering fills in attributes such as `version`, `springversion`, `springversionshort`, `spring-framework-docs`, `springDataVersion`, and `copyright-year`.
+  The collector scans `spring-vault-distribution/target/classes/`, the generated `antora.yml` replaces the one from `src/main/antora`.
+. `./mvnw package -Pdistribute` builds the Javadoc and copies it to `target/antora/modules/ROOT/assets/attachments/api/java`.
+  The collector scans `target/antora`.
+
+Both commands are marked `local: true`, so they run in the checked out worktree rather than in a fresh clone.
+
+Use the generated attributes in pages as `{version}`, `{springversion}`, or `{spring-framework-docs}` instead of literal versions and URLs.
+References to unknown attributes are reported as warnings (`attribute-missing: warn`), which fail the local build.
+
+The `inject-collector-cache-config-extension` from `@springio/antora-extensions` caches collector output under `build/antora/inject-collector-cache-config-extension/.cache`.
+The production build copies this cache into the published site so that later builds can reuse the collected content of unchanged refs instead of re-running Maven for every branch and tag.
+
+== Extensions
+
+The playbooks register the following extensions:
+
+* `@springio/antora-extensions` (configured with `root_component_name: vault`) - the Spring Antora extensions.
+  They wire up the collector and its cache, serve the `vault` component at the site root, support partial builds of a single ref, generate the latest-version redirects, and publish the docsearch configuration.
+* `@asciidoctor/tabs` - `[tabs]` blocks, for example for imperative and reactive variants of an example.
+* `@springio/asciidoctor-extensions` - the Spring Asciidoctor extensions.
+* `@springio/asciidoctor-extensions/javadoc-extension` - the `javadoc:` inline macro.
+  `javadoc:org.springframework.vault.core.VaultTemplate[]` renders a link to the Javadoc of `VaultTemplate`.
+
+Extensions are written in JavaScript.
+Their versions are declared in `package.json`, see <<upgrading>>.
+
+[[the-docs-build]]
+== The Docs Build
+
+Generating the site during the regular project build is a helpful way of previewing the documentation, but it's not suitable for publishing the real site.
+The real documentation site needs to collect content sources from multiple branches and tags and present them in a unified way.
+
+To do this, we have an orphan branch named `docs-build`.
+It contains:
+
+* `antora-playbook.yml` - the production playbook.
+  Content comes from the `spring-vault` repository: the `main` branch, the maintenance branches matching the `branches` pattern (`3.1.x` and later), and all release, milestone, and release candidate tags from 3.1 onwards (`3.0.x` is excluded).
+* `pom.xml` - runs the Antora Maven plugin, `./mvnw antora` builds the site into `target/antora/site`.
+* `package.json` - the Antora and extension versions used for the production build.
+* `.github/workflows/docs-build.yml` - the workflow that builds and publishes the site.
+
+The latest release is served from the unversioned site root (`latest_version_segment: ''`) with redirects from its versioned path.
+Older versions and snapshots are served under their version segment, for example `4.1` or `4.2-SNAPSHOT`.
+
+=== Triggering a Build
+
+The `Deploy Docs Dispatch` workflow (`.github/workflows/docs-build.yml` in the software branches) triggers the docs build workflow on the `docs-build` branch:
+
+* A push to `main` triggers a partial build that rebuilds only the `main` docs.
+* Pushing a tag triggers a full build of all branches and tags.
+* Run the docs build workflow manually (`workflow_dispatch` on the `docs-build` branch) to rebuild everything, or pass `build-refname` (for example `4.1.x`) to rebuild a single branch.
+
+Pushes to maintenance branches do not trigger a build.
+Use a manual run with `build-refname` to publish snapshot docs of a maintenance branch.
+
+=== Publishing
+
+The workflow runs `./mvnw antora` on the `docs-build` branch, copies the collector cache into the site, syncs the site to the docs server using `spring-io/spring-doc-actions/rsync-antora-reference`, and purges the Cloudflare cache for `spring-vault`.
+The site is published at https://docs.spring.io/spring-vault/reference/.
+
+=== Building the Full Site Locally
+
+[source,shell]
+----
+$ git clone -b docs-build https://github.com/spring-projects/spring-vault spring-vault-docs-build
+$ cd spring-vault-docs-build
+$ ./mvnw antora
+----
+
+The site is written to `target/antora/site`.
+The build fetches all configured branches and tags from GitHub and runs the collector for each of them, expect it to take a while.
+To build a single ref, export `BUILD_REFNAME` and `BUILD_VERSION` as the workflow does.
+
+[[upgrading]]
+== Upgrading
+
+=== Upgrading Antora and Extensions
+
+Antora and extension versions are declared in two places:
+
+* `spring-vault-distribution/package.json` in each software branch (local builds)
+* `package.json` on the `docs-build` branch (production site)
+
+Update both to the same versions.
+Apply the upgrade to `main` first and cherry-pick it to the maintenance branches, as with any other change.
+To find the latest versions:
+
+[source,shell]
+----
+$ cd spring-vault-distribution
+$ npx npm-check-updates
+----
+
+The Antora Maven plugin version (`maven.antora-version`) and the `antora-component-version-maven-plugin` version (`antora.version`) are properties in the root `pom.xml`.
+The `pom.xml` on the `docs-build` branch declares the Antora Maven plugin version as well.
+
+=== Upgrading the UI Bundle
+
+The UI bundle URL (`ui.bundle.url`) points to a release of https://github.com/spring-io/antora-ui-spring[antora-ui-spring].
+It is declared in both playbooks, update both.
+
+IMPORTANT: Always reference a tagged release. Never use `latest` as it is a moving target development build.
+
+== Writing Documentation
+
+* Write one sentence per line.
+* Link to pages with `xref:vault/authentication.adoc[]` and to sections with `xref:vault/authentication.adoc#vault.authentication.token[]`.
+  Declare anchors explicitly above headings, using `.`-separated hierarchical names such as `[[vault.authentication.token]]`.
+* Use the `javadoc:` macro to link to API types instead of hard-coded Javadoc URLs.
+* Use `[source,java]` blocks for short snippets, keep longer samples in `examples/` and include them by tag.
+* Use `[tabs]` blocks for imperative and reactive variants.
+* Use the attributes provided by the build (`{version}`, `{springversion}`, `{spring-framework-docs}`) instead of literal versions.

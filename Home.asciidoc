@@ -10,5 +10,5 @@ See the link:Supported-Versions["Supported Versions"] page for further details a
 == Useful Links
 * Are you new to Spring Vault? Check the link:https://docs.spring.io/spring-vault/reference/introduction/getting-started.html[Overview] section of the reference. 
 * Do you have feedback, a question or a contribution? See the project guidelines in https://github.com/spring-projects/spring-vault/blob/main/CONTRIBUTING.adoc[CONTRIBUTING.adoc]. 
-* Or perhaps you're looking at how to https://github.com/spring-projects/spring-vault#building[Build from Source].
+* Or perhaps you're looking at how to https://github.com/spring-projects/spring-vault#building-from-source[Build from Source].
 
