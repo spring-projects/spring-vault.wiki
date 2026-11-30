@@ -25,7 +25,8 @@ Use `-DskipTests` to skip all tests.
 
 The integration tests run against a Vault server listening on `https://localhost:8200` with TLS enabled.
 They fail if no server is available, they are not skipped automatically.
-The scripts in `src/test/bash` download Vault, create the certificates, and start the server:
+Run the setup script from the repository root.
+It first runs `pkill vault`, which can stop other local Vault processes, then downloads Vault, creates the certificates, and starts the test server.
 
 [indent=0]
 ----
@@ -35,13 +36,13 @@ The scripts in `src/test/bash` download Vault, create the certificates, and star
 `start.sh` runs the following scripts in order and leaves Vault running in the background:
 
 * `install_vault.sh` downloads Vault into `vault/` (downloads are cached in `download/`).
-  Set `VAULT_OSS` to pick a specific version, or `EDITION=ent` together with `VAULT_ENT` to test against Vault Enterprise.
+  Set `VAULT_OSS` to pick a specific version, or `EDITION=enterprise` together with `VAULT_ENT` to test against Vault Enterprise.
 * `create_certificates.sh` creates a CA and a server certificate in `work/ca` and a JKS truststore in `work/keystore.jks` (password `changeit`).
 * `local_run_vault.sh` starts Vault with `src/test/bash/vault.conf` using the generated certificates.
 
 Vault starts sealed and uninitialized.
 The test support (`VaultInitializer`) initializes and unseals Vault, mounts the secrets engines the tests need, and obtains a root token, so no manual `vault operator init` is required.
-To use the Vault CLI against the test server, source `src/test/bash/env.sh`, which exports `VAULT_ADDR`, `VAULT_TOKEN`, and `VAULT_CAPATH`.
+To use the Vault CLI against the test server, run `source src/test/bash/env.sh` to set the address, token, and CA certificate file (`VAULT_CACERT`).
 
 Some tests are skipped unless their environment is available:
 
@@ -52,7 +53,7 @@ Some tests are skipped unless their environment is available:
 
 === Building on Windows
 
-The Vault scripts require a *NIX-like environment with `curl`, `openssl`, and `unzip`.
+The Vault setup scripts require Bash, `wget`, `openssl`, `unzip`, and the JDK's `keytool`.
 On Windows, use the Windows Subsystem for Linux (WSL) and share `JAVA_HOME` between WSL and Windows by running the following command in PowerShell:
 
 [indent=0]
