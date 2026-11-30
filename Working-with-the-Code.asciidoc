@@ -20,6 +20,7 @@ The project can be built from the root directory using the standard Maven comman
 `./mvnw verify` and `./mvnw install` also run the integration tests (`+++*IntegrationTests+++`), which require a Vault server as described below.
 Use `-DskipTests` to skip all tests.
 
+[[tests-requiring-a-vault-server]]
 === Tests Requiring a Vault Server
 
 The integration tests run against a Vault server listening on `https://localhost:8200` with TLS enabled.
@@ -73,16 +74,13 @@ NOTE: The generated HTML documentation is available from `spring-vault-distribut
 
 See link:Antora[Antora] for details on the documentation structure, the extensions in use, and how the production site is built and published.
 
+[[using-an-ide]]
 == Using an IDE
 
 We want Spring Vault to work well with any IDE, and we are especially invested in IntelliJ IDEA and Eclipse.
 The code is formatted with the Spring Framework formatter settings in `etc/ide` (`formatter.xml` and `eclipse.importorder`).
-Both setups below apply them automatically.
 
 === Importing into IntelliJ IDEA
-
-The repository contains a `.idea` folder with useful settings such as code style, copyright headers, and the Eclipse Code Formatter configuration.
-These are taken into account automatically.
 
 If you have performed a checkout of this repository already, use "`File`" -> "`Open`" and then select the root `pom.xml` file to import the code.
 
@@ -92,7 +90,7 @@ Once the checkout has completed, a pop-up will suggest to open the project.
 ==== Install the Eclipse Code Formatter plugin
 
 Install the https://plugins.jetbrains.com/plugin/6546-adapter-for-eclipse-code-formatter[Adapter for Eclipse Code Formatter] plugin so that the project formatting rules are applied when you reformat code in the IDE.
-The plugin picks up the committed configuration in `.idea/eclipseCodeFormatter.xml`, which points to `etc/ide/formatter.xml` and `etc/ide/eclipse.importorder`.
+Configure the plugin to use `etc/ide/formatter.xml` for formatting and `etc/ide/eclipse.importorder` for import order.
 
 === Importing into Eclipse
 
@@ -111,11 +109,24 @@ Then apply the project formatting settings:
 
 Maven is well supported by most Java IDEs. Refer to your vendor documentation.
 
+== Code Conventions and Housekeeping
+
+You can take care of these items during review, before the pull request is merged.
+
+* Apply the project formatter and import order as described in <<using-an-ide,Using an IDE>>. Avoid formatting-only changes.
+* Copy the project's Apache License 2.0 header from an existing Java source file into each new `.java` file.
+* Give each new Java type a Javadoc comment with your `@author` tag, preferably with a paragraph explaining its purpose.
+  Add your `@author` tag to existing types you change substantially and update their Javadoc where behavior changes.
+* Cover changes with unit tests named `+++*UnitTests+++` and run them with `./mvnw test`.
+  Name tests that need Vault `+++*IntegrationTests+++` and run them with `./mvnw verify` after following <<tests-requiring-a-vault-server,Tests Requiring a Vault Server>>.
+* Follow the <<commit-messages,commit message conventions>> and the <<advanced.general,feature branch guidelines>>.
+
 == Git Conventions
 
 Spring Vault follows the https://github.com/spring-projects/spring-data-build/blob/main/CONTRIBUTING.adoc[Spring Data conventions] for branches, commits, and pull requests.
 They differ from the Spring Boot conventions in a few places, which are called out below.
 
+[[branches]]
 === Branches
 
 The `main` branch contains the upcoming minor or major version of Spring Vault.
@@ -141,9 +152,10 @@ A single GitHub issue tracks a change across all branches.
 Every commit references that issue, and the issue is assigned to the milestone of the earliest release that ships the fix.
 No separate back-port issues are created.
 
+[[commit-messages]]
 === Commit Messages
 
-Commit messages follow the Spring Data style:
+Commit messages follow the Spring Data style and the structure described in https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html[A Note About Git Commit Messages].
 
 * The summary line starts with a capital letter, uses the imperative mood, stays under 80 characters, and ends with a period (Spring Boot omits the period).
 * Separate the summary from the body with a blank line.
@@ -193,3 +205,22 @@ Because of the cherry-pick based flow, a contributor's GPG signature may be repl
 
 Releases are built and published by the GitHub Actions release workflows in `.github/workflows`.
 Pushing a release tag also triggers a full build of the documentation site, see link:Antora[Antora].
+
+[[advanced]]
+== Advanced
+
+[[advanced.general]]
+=== General
+
+* Fix bugs on `main` first. See <<branches,Branches>> for how to cherry-pick fixes to affected maintenance branches.
+* Keep feature branches short-lived. For a simple fix, use the branch only for pull request review.
+* If you are the only person using a feature branch, rebase it onto the current target branch before merging.
+  On long-running feature branches, use rebase to pick up changes from the target branch and resolve conflicts so the branch can be merged with a fast-forward.
+
+[[advanced.dependency-management]]
+=== Dependency Management
+
+* For service releases, keep dependency upgrades within the bugfix line selected at GA.
+  For example, a dependency at `2.6.2` can move to a newer `2.6.x` release. An upgrade to `2.7` must wait.
+* During milestones, upgrade to the latest dependency version unless compatibility requires an earlier version.
+  Major upgrades are allowed. Consider supporting both major versions during the release train to ease migration.
